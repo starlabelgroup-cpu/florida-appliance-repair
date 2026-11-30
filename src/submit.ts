@@ -55,6 +55,7 @@ export type BookingPayload = {
   gclid?: string
   fbclid?: string
   msclkid?: string
+  referralCode?: string
 }
 
 /** This site's domain, sent as the intake's `via` marker. */
@@ -132,7 +133,30 @@ export function buildBookingPayload(
   if (attribution.gclid) payload.gclid = attribution.gclid
   if (attribution.fbclid) payload.fbclid = attribution.fbclid
   if (attribution.msclkid) payload.msclkid = attribution.msclkid
+  const referralCode = readReferralCode()
+  if (referralCode) payload.referralCode = referralCode
   return payload
+}
+
+/**
+ * The visitor's referral code, when one brought them here. The fleet
+ * attribution capture (loaded on every page) stores ?c= / ?ref= codes
+ * in sessionStorage under tsos_referral_code; the URL parameters are
+ * the direct fallback. Mirrors the flagship booking form's attach, so
+ * a referral that lands on this site credits the referrer exactly
+ * like one that lands on the flagship.
+ */
+export function readReferralCode(): string | undefined {
+  try {
+    const stored = window.sessionStorage.getItem('tsos_referral_code')
+    if (stored && /^[A-Za-z0-9_-]{4,32}$/.test(stored)) return stored
+    const params = new URLSearchParams(window.location.search)
+    const fromUrl = params.get('c') || params.get('ref')
+    if (fromUrl && /^[A-Za-z0-9_-]{4,32}$/.test(fromUrl)) return fromUrl
+  } catch {
+    /* storage unavailable — the booking proceeds without the code */
+  }
+  return undefined
 }
 
 export type SubmitResult = { reference: string }
