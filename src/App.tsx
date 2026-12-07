@@ -363,11 +363,6 @@ export default function App() {
                   <Icon name="phone" size={17} /> Call {PHONE_DISPLAY}
                 </a>
               </div>
-              <ul className="checklist hero-list">
-                <li><Icon name="check" size={16} /> One form for all ten repair services</li>
-                <li><Icon name="check" size={16} /> A reference code the moment your request lands in Service OS</li>
-                <li><Icon name="check" size={16} /> Every booking confirmed by phone before dispatch</li>
-              </ul>
             </div>
             <div className="card book-card" id="book">
               <h2>Book a repair</h2>
@@ -377,6 +372,16 @@ export default function App() {
               </p>
               <BookingForm />
             </div>
+          </div>
+        </section>
+
+        <section className="hero-strip" aria-label="Good to know">
+          <div className="wrap">
+            <ul className="checklist hero-list">
+              <li><Icon name="check" size={16} /> One form for all ten repair services</li>
+              <li><Icon name="check" size={16} /> A reference code the moment your request lands in Service OS</li>
+              <li><Icon name="check" size={16} /> Every booking confirmed by phone before dispatch</li>
+            </ul>
           </div>
         </section>
 

@@ -98,6 +98,17 @@ nav.main a:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
 .hero-list { margin-top: 1.8rem; color: #d7ebf1; }
 .hero-list svg { color: var(--aqua); }
 
+/* Assurance strip directly below the hero — the checklist used to sit at
+   the foot of the hero's text column, where the fixed fleet pills covered
+   its last lines on phone-width first paint. It now lives in its own band
+   after the booking form section, in the hero's colours. */
+.hero-strip {
+  background: var(--navy-3);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #fff; padding: 1.6rem 0 1.8rem;
+}
+.hero-strip .hero-list { margin-top: 0; }
+
 .pill {
   display: inline-flex; align-items: center; gap: 0.4rem;
   font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
@@ -220,10 +231,14 @@ footer.site a:hover { color: #ffb59f; }
    Residual (phone-width re-check, 2026-12-07): the hero's end room
    cleared the form, but the checklist — the last block of the hero's
    text column — could still rest underneath the stacks, its last two
-   lines partly covered. The checklist block therefore carries the
-   same end clearance itself, so its lines rest the same 176px clear
-   of both stacks. */
+   lines partly covered. A matching padding on the checklist itself
+   did not fix it either (second re-check, 2026-12-07): the pills are
+   viewport-fixed and the checklist rested in the first viewport's
+   bottom band on first paint, where no padding below the block can
+   lift it out. The checklist was therefore RELOCATED out of the hero
+   into its own strip after the booking form section (.hero-strip),
+   and its redundant padding was removed. The hero's own end room
+   stays — the form/button clearance depends on it. */
 @media (max-width: 980px) {
   .hero { padding-bottom: 176px; }
-  .hero-list { padding-bottom: 176px; }
 }
