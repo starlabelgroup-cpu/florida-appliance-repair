@@ -4,7 +4,7 @@ import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 
 /** The site's canonical origin — the sitemap lists exactly this one URL. */
-export const SITE_URL = 'https://floridappliancerepair.com'
+export const SITE_URL = 'https://www.floridappliancerepair.com'
 
 /**
  * Emits dist/sitemap.xml (the single canonical URL — this is a
