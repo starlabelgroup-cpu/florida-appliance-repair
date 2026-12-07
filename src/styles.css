@@ -208,3 +208,15 @@ footer.site a:hover { color: #ffb59f; }
   .footer-in { grid-template-columns: 1fr; }
   .hero { padding: 2.4rem 0 2.2rem; }
 }
+
+/* ─── Float clearance (P-72 fix) ───────────────────────────────────────────
+   The fleet embeds stack their fixed pills in the two bottom corners
+   (Guide + Offers & Promos bottom-left, Ask Speedy + Turbo Search
+   bottom-right; the tallest stack rises ~142px). This page's booking
+   form lives inside the hero, so on the stacked layout the hero needs
+   enough end room for the checklist and the form — above all the
+   "Send booking request" button — to scroll fully clear of both
+   stacks instead of resting underneath them. */
+@media (max-width: 980px) {
+  .hero { padding-bottom: 176px; }
+}

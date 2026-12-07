@@ -12,8 +12,8 @@ import {
 
 // ─── Florida Appliance Repair — single-page landing site ────────────────────
 // Operated by Top Speed Appliance. Real business facts only: no prices,
-// hours, street addresses, review counts or promises appear anywhere here.
-// The only contact facts are the phone number and email below.
+// street addresses, review counts or promises appear anywhere here.
+// The only contact facts are the phone number, email and hours below.
 
 const BRAND = 'Florida Appliance Repair'
 const OPERATOR = 'Top Speed Appliance'
@@ -21,6 +21,7 @@ const SITE_URL = 'https://floridappliancerepair.com'
 const PHONE_DISPLAY = '(954) 931-7997'
 const PHONE_TEL = 'tel:+19549317997'
 const EMAIL = 'service@topspeedappliance.net'
+const HOURS_DISPLAY = 'Mon–Fri 8am–7pm'
 
 interface ServiceInfo {
   name: string
@@ -340,9 +341,14 @@ export default function App() {
         <section className="hero" id="top">
           <div className="wrap hero-grid">
             <div>
-              <span className="pill pill-light">
-                <Icon name="pin" size={13} /> Broward County, Florida
-              </span>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                <span className="pill pill-light">
+                  <Icon name="pin" size={13} /> Broward County, Florida
+                </span>
+                <span className="pill pill-light">
+                  <Icon name="clock" size={13} /> {HOURS_DISPLAY}
+                </span>
+              </div>
               <h1>Appliance repair in Florida, run like a system.</h1>
               <p className="lede">
                 {BRAND} is operated by {OPERATOR}, based in Broward County. Every booking goes
@@ -465,6 +471,7 @@ export default function App() {
             <ul>
               <li><a href={PHONE_TEL}>{PHONE_DISPLAY}</a></li>
               <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+              <li>{HOURS_DISPLAY}</li>
             </ul>
           </div>
           <div>
