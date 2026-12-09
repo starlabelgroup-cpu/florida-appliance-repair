@@ -1,1 +1,1 @@
-{"rewrites":[{"destination":"/index.html","source":"/((?!assets/|sitemap.xml|robots.txt|favicon.ico).*)"}]}
+{"rewrites":[{"destination":"/index.html","source":"/((?!assets/|sitemap.xml|robots.txt|llms.txt|llms-full.txt|favicon.ico).*)"}]}

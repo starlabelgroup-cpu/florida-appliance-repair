@@ -27,7 +27,18 @@ function seoFiles(): Plugin {
       writeFileSync(resolve(outDir, 'sitemap.xml'), sitemap)
       writeFileSync(
         resolve(outDir, 'robots.txt'),
-        `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
+        `User-agent: *\nAllow: /\n\n` +
+          `# AI search & answer engines — explicitly welcome on public content\n` +
+          `User-agent: GPTBot\nAllow: /\n\n` +
+          `User-agent: OAI-SearchBot\nAllow: /\n\n` +
+          `User-agent: ChatGPT-User\nAllow: /\n\n` +
+          `User-agent: ClaudeBot\nAllow: /\n\n` +
+          `User-agent: PerplexityBot\nAllow: /\n\n` +
+          `User-agent: Google-Extended\nAllow: /\n\n` +
+          `User-agent: CCBot\nAllow: /\n\n` +
+          `User-agent: Applebot-Extended\nAllow: /\n\n` +
+          `User-agent: Meta-ExternalAgent\nAllow: /\n\n` +
+          `Sitemap: ${SITE_URL}/sitemap.xml\n`,
       )
     },
   }
