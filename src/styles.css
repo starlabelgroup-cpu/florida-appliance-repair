@@ -242,3 +242,9 @@ footer.site a:hover { color: #ffb59f; }
 @media (max-width: 980px) {
   .hero { padding-bottom: 176px; }
 }
+
+/* Ramone 2026-12-16: restore original full homepage, header/menu stay.
+   Neutralize fleet interface one-panel lock (right cut / hidden sections). */
+html.ts-interface, html.ts-interface body { height:auto!important; max-height:none!important; overflow-y:scroll!important; overflow-x:clip!important; }
+.ts-panel, .ts-panel.ts-panel-active { display:block!important; height:auto!important; max-height:none!important; overflow:visible!important; padding-bottom:0!important; }
+.hero { padding-bottom:150px; }
