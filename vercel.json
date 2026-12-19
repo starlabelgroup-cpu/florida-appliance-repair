@@ -1,8 +1,24 @@
 {
   "rewrites": [
     {
+      "source": "/favicon.ico",
+      "destination": "/api/favicon"
+    },
+    {
+      "source": "/apple-touch-icon.png",
+      "destination": "/api/icon?size=180"
+    },
+    {
+      "source": "/icon-192.png",
+      "destination": "/api/icon?size=192"
+    },
+    {
+      "source": "/icon-512.png",
+      "destination": "/api/icon?size=512"
+    },
+    {
       "destination": "/index.html",
-      "source": "/((?!assets/|sitemap.xml|robots.txt|llms.txt|llms-full.txt|favicon.ico).*)"
+      "source": "/((?!assets/|api/|sitemap.xml|robots.txt|llms.txt|llms-full.txt|favicon.ico|favicon.svg|apple-touch-icon.png|icon-192.png|icon-512.png|manifest.webmanifest).*)"
     }
   ],
   "headers": [
